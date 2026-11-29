@@ -9,6 +9,15 @@
             "command": "d=$HOME/Repos/github; [ -d \"$d\" ] || d=$HOME/repos/github; f=$d/agents/hooks/track-tests/track-tests.py; [ -f \"$f\" ] && python3 \"$f\" || true"
           }
         ]
+      },
+      {
+        "matcher": "Edit|Write|NotebookEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "d=$HOME/Repos/github; [ -d \"$d\" ] || d=$HOME/repos/github; f=$d/agents/hooks/review-guard/review-guard.py; [ -f \"$f\" ] && python3 \"$f\" || true"
+          }
+        ]
       }
     ],
     "PostToolUse": [
