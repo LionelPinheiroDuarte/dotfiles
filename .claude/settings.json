@@ -18,6 +18,15 @@
             "command": "d=$HOME/Repos/github; [ -d \"$d\" ] || d=$HOME/repos/github; f=$d/agents/hooks/review-guard/review-guard.py; [ -f \"$f\" ] && python3 \"$f\" || true"
           }
         ]
+      },
+      {
+        "matcher": "AskUserQuestion",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/x\" claude projects state done >/dev/null 2>&1 || true"
+          }
+        ]
       }
     ],
     "PostToolUse": [
@@ -37,6 +46,14 @@
           {
             "type": "command",
             "command": "d=$HOME/Repos/github; [ -d \"$d\" ] || d=$HOME/repos/github; f=$d/agents/hooks/log-edits/log-edits.py; [ -f \"$f\" ] && python3 \"$f\" || true"
+          }
+        ]
+      },
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "[ -n \"$TMUX_PANE\" ] && [ \"$(tmux show-options -qv -t \"$TMUX_PANE\" @claude_state)\" != running ] && \"$HOME/.local/bin/x\" claude projects state running >/dev/null 2>&1; true"
           }
         ]
       }
@@ -72,6 +89,17 @@
           {
             "type": "command",
             "command": "\"$HOME/.local/bin/x\" claude projects state none >/dev/null 2>&1 || true"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "matcher": "permission_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"$HOME/.local/bin/x\" claude projects state done >/dev/null 2>&1 || true"
           }
         ]
       }
