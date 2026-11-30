@@ -24,7 +24,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$HOME/.local/bin/x\" claude projects state done >/dev/null 2>&1 || true"
+            "command": "\"$HOME/.local/bin/x\" claude projects state waiting >/dev/null 2>&1 || true"
           }
         ]
       }
@@ -99,7 +99,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "\"$HOME/.local/bin/x\" claude projects state done >/dev/null 2>&1 || true"
+            "command": "\"$HOME/.local/bin/x\" claude projects state waiting >/dev/null 2>&1 || true"
           }
         ]
       }
